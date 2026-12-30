@@ -11,9 +11,9 @@ body{min-height:100svh;min-height:100dvh;position:relative;isolation:isolate}
 @keyframes twinkle{to{opacity:.22;filter:brightness(1.8)}}
 .stage{position:relative;width:100%;height:100svh;height:100dvh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
 .topline{font-size:clamp(21px,6vw,34px);font-family:'Great Vibes',cursive;color:#ffd6e8;text-shadow:0 0 10px #ff8dbb,0 0 28px #e86aa4;margin-top:clamp(96px,17vh,165px);letter-spacing:1px;animation:fadein 1.5s both}
-.year{position:relative;font-family:'Great Vibes',cursive;font-size:clamp(112px,32vw,180px);line-height:1.02;letter-spacing:-5px;margin:8px 0 0;color:#ffe0ef;background:linear-gradient(110deg,#fff 0%,#f5b2d1 22%,#fff7fb 42%,#dc83b2 60%,#fff 76%,#f4bad7 100%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5px #ffadd1) drop-shadow(0 0 18px #d55a98);animation:shine 4s linear infinite,yearin 1.4s cubic-bezier(.2,.8,.2,1) both}
+.year{position:relative;display:block;width:100%;text-align:center;white-space:nowrap;overflow:visible;font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:clamp(100px,23vw,178px);line-height:1.08;letter-spacing:.055em;padding-left:.055em;margin:8px 0 0;background:linear-gradient(110deg,#fff8dc 0%,#ffd88a 22%,#fff4c9 42%,#eab15c 60%,#fff9dc 76%,#f2c77e 100%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5px #ffcf75) drop-shadow(0 0 18px #d58b42);animation:shine 4s linear infinite,yearin 1.4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes shine{to{background-position:240% center}}@keyframes yearin{from{opacity:0;transform:scale(.72);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:drop-shadow(0 0 5px #ffadd1) drop-shadow(0 0 18px #d55a98)}}
-.subtitle{font-size:10px;letter-spacing:.32em;color:#e9b5ce;text-align:center;margin-top:4px;text-shadow:0 0 12px #f4a4c8}
+.sheep{width:68px;height:54px;margin-top:0;filter:drop-shadow(0 0 9px #ffd1e4);animation:sheepbob 2.8s ease-in-out infinite;flex:none}.sheep svg{width:100%;height:100%;overflow:visible}@keyframes sheepbob{50%{transform:translateY(-5px) rotate(-3deg)}}\n.subtitle{font-size:10px;letter-spacing:.32em;color:#e9b5ce;text-align:center;margin-top:4px;text-shadow:0 0 12px #f4a4c8}
 .photo{position:absolute;top:calc(env(safe-area-inset-top) + 18px);width:clamp(72px,20vw,104px);padding:5px 5px 17px;background:linear-gradient(145deg,#fff8f8,#e8cbd6);box-shadow:0 5px 24px #ed9abd55;border:1px solid #fff8;z-index:2}
 .photo img{display:block;width:100%;height:clamp(82px,24vw,116px);object-fit:cover;object-position:center 35%;filter:saturate(.9)}
 .photo.left{left:14px;transform:rotate(-8deg);animation:floatL 5s ease-in-out infinite}
@@ -27,7 +27,7 @@ body{min-height:100svh;min-height:100dvh;position:relative;isolation:isolate}
 .envelope:after{content:'♥';position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:23px;color:#ffd8e9;text-shadow:0 0 12px #ff9bc7}
 .env-label{position:absolute;top:-2px;left:0;right:0;text-align:center;color:#f7d5e4;font-size:10px;letter-spacing:.15em;text-shadow:0 0 8px #ff8ebc}
 .env-hint{position:absolute;bottom:-16px;left:0;right:0;text-align:center;color:#eebbd1;font-size:10px;letter-spacing:.14em;white-space:nowrap}
-.tap{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 56px);color:#dba5c0;font-size:11px;letter-spacing:.12em;text-align:right;opacity:.8}
+.tap{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 56px);color:#dba5c0;font-size:11px;letter-spacing:.12em;text-align:right;opacity:.8}.music-btn{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:5;border:1px solid #e9a9c7;background:linear-gradient(135deg,#6d2949dd,#281020ee);color:#ffe1ee;border-radius:30px;padding:10px 14px;font:12px Georgia,serif;letter-spacing:.06em;box-shadow:0 0 18px #df7fa655;backdrop-filter:blur(8px);cursor:pointer}.music-btn:active{transform:scale(.96)}
 .spark{position:absolute;pointer-events:none;color:#ffd8ed;text-shadow:0 0 12px #ff9cc9;animation:spark 2s ease-in-out infinite}
 @keyframes spark{50%{opacity:.2;transform:scale(.5) rotate(40deg)}}
 .modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:#050207aa;backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
@@ -59,7 +59,7 @@ body{min-height:100svh;min-height:100dvh;position:relative;isolation:isolate}
  <div class="envelope-wrap" id="openLetter" role="button" tabindex="0" aria-label="Open Amanda's love letter">
   <div class="env-label">A LETTER FOR YOU</div><div class="envelope"></div><div class="env-hint">轻轻点击，打开我的心意 ♡</div>
  </div>
- <div class="tap">FROM AMANDA LEI<br>WITH ALL MY LOVE ♥</div>
+ <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">♫ 轻轻开启音乐</button>\n <div class="tap">FROM AMANDA LEI<br>WITH ALL MY LOVE ♥</div>
 </main>
 <div class="modal" id="modal" aria-hidden="true"><article class="paper" role="dialog" aria-modal="true" aria-label="A letter to William">
  <button class="close" id="close" aria-label="Close">×</button><div class="date">✧　01 JANUARY 2027　✧</div><h2>Happy New Year</h2>
@@ -106,6 +106,13 @@ function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeig
 function burst(x=Math.random()*w,y=Math.random()*h*.7,power=1){const count=Math.round(44*power),hue=320+Math.random()*25;for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.12,s=(1.1+Math.random()*3.4)*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*38,max:93,hue,size:.65+Math.random()*1.6,tw:Math.random()})}}
 for(let i=0;i<4;i++)setTimeout(()=>burst(w*(.18+Math.random()*.64),h*(.18+Math.random()*.36),1.15),500+i*480);
 function frame(t){if(t-last>1000){last=t;if(Math.random()<.62)burst(Math.random()*w,h*(.15+Math.random()*.48),.8)}ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.986;p.life--;const alpha=Math.max(0,p.life/p.max);ctx.globalAlpha=alpha*(p.tw?.85:1);ctx.fillStyle='hsl('+p.hue+',88%,'+(70+Math.random()*20)+'%)';ctx.shadowBlur=8;ctx.shadowColor='#f58cbd';ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life%7===0){ctx.globalAlpha=alpha*.45;ctx.fillRect(p.x-3,p.y,6,.6)}}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+// Original gentle New Year melody, synthesized locally (no external audio file).
+const musicBtn=document.getElementById('musicBtn');let audio=null,musicTimer=null,musicOn=false,step=0;
+const melody=[659.25,783.99,880,783.99,659.25,587.33,659.25,523.25,587.33,659.25,783.99,659.25,587.33,523.25,493.88,523.25];
+function playNote(freq,when,duration,volume=.045,wave='sine'){const osc=audio.createOscillator(),gain=audio.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.035);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(audio.destination);osc.start(when);osc.stop(when+duration+.04)}
+function musicTick(){if(!audio||audio.state!=='running')return;const now=audio.currentTime;const n=melody[step%melody.length];playNote(n,now,.48,.035,'sine');if(step%4===0)playNote(n/2,now,.85,.018,'triangle');if(step%2===1)playNote(n*1.5,now+.04,.28,.009,'sine');step++}
+async function toggleMusic(){if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(!musicOn){await audio.resume();musicOn=true;musicTick();musicTimer=setInterval(musicTick,520);musicBtn.textContent='♫ 音乐播放中 · 点击暂停';musicBtn.setAttribute('aria-pressed','true')}else{musicOn=false;clearInterval(musicTimer);await audio.suspend();musicBtn.textContent='♫ 轻轻开启音乐';musicBtn.setAttribute('aria-pressed','false')}}
+musicBtn.addEventListener('click',()=>toggleMusic().catch(()=>{musicBtn.textContent='♫ 点击开启音乐'}));
 const modal=document.getElementById('modal'),open=document.getElementById('openLetter'),close=document.getElementById('close');
 function show(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');burst(w/2,h/2,1.5);setTimeout(()=>close.focus(),350)}
 function hide(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');open.focus()}
