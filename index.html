@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crunchy Squishy World</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#ff8fba;--purple:#a879d9;--ink:#55405d}
+body{
+  margin:0;min-height:100vh;padding:20px;
+  font-family:Arial,"Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:linear-gradient(145deg,#fff0f6,#f0eaff);
+}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:850px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;color:#9d65b6}
+.sound{
+  background:white;border-radius:30px;padding:10px 15px;
+  box-shadow:0 4px 15px #76508018;color:var(--ink)
+}
+h1{text-align:center;font-size:clamp(27px,5vw,42px);margin:28px 0 6px}
+.subtitle{text-align:center;color:#927c9a;margin:0 0 25px}
+.panel{
+  background:#ffffffc9;border:1px solid #fff;
+  border-radius:25px;padding:22px;
+  box-shadow:0 12px 35px #8a5c9a17;
+}
+.section-title{font-size:21px;font-weight:800;margin:0 0 15px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{
+  border:2px solid transparent;border-radius:18px;
+  padding:15px 8px;background:#fff7fb;color:var(--ink);
+  min-height:125px;transition:.2s;
+}
+.level:active{transform:scale(.96)}
+.level.locked{opacity:.45;cursor:not-allowed;filter:grayscale(.7)}
+.level .emoji{font-size:37px;display:block;margin-bottom:7px}
+.level strong{display:block;font-size:14px}
+.level small{color:#9c83a3}
+.primary{
+  background:linear-gradient(120deg,#fa83b5,#a77ce0);
+  color:white;border-radius:30px;padding:13px 25px;
+  font-weight:bold;box-shadow:0 7px 15px #b77ab444;
+}
+.secondary{background:#f5eafa;color:#87599a;border-radius:30px;padding:12px 20px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hidden{display:none!important}
+.progress{height:9px;background:#f1e5f4;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8db8,#aa7ce0);transition:width .3s}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stage{
+  min-height:410px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse,#fff 0%,#fff7fb 65%,#f8edff 100%);
+  border-radius:22px;margin-top:15px;touch-action:pan-y;
+}
+.toy-wrap{
+  position:relative;width:min(65vw,260px);height:min(65vw,260px);
+  display:flex;align-items:center;justify-content:center;
+}
+.shell{
+  width:100%;height:100%;border-radius:48% 52% 47% 53%;
+  position:absolute;z-index:2;cursor:pointer;touch-action:none;
+  background:radial-gradient(circle at 32% 25%,#ffe5b4,var(--shell) 55%,var(--dark));
+  box-shadow:inset -16px -18px 25px #71391e40,
+  inset 12px 12px 22px #ffffff99,0 20px 35px #76508030;
+  transition:transform .18s,opacity .5s;
+  display:flex;align-items:center;justify-content:center;
+  user-select:none;
+}
+.shell:before{
+  content:"";position:absolute;width:55px;height:22px;
+  border-radius:50%;background:#ffffff88;top:35px;left:48px;
+  transform:rotate(-30deg);
+}
+.shell-face{font-size:65px;filter:drop-shadow(0 4px 3px #7a493333);pointer-events:none}
+.crack-svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.shell.cracking .crack-svg{opacity:1}
+.shell.cracking{transform:scale(.91) rotate(-3deg)}
+.shell.broken{opacity:0;transform:scale(.45) rotate(18deg);pointer-events:none}
+.slime{
+  position:absolute;z-index:1;width:68%;height:57%;
+  top:28%;left:16%;border-radius:48% 52% 44% 56%;
+  background:radial-gradient(circle at 32% 25%,#fff6c9,var(--slime) 58%,var(--slime-dark));
+  box-shadow:inset -10px -12px 20px #743c4d30,
+  inset 8px 8px 16px #ffffff99,0 13px 25px #a64e8c30;
+  transform:scale(.05);opacity:0;transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .4s;
+  cursor:grab;touch-action:none;
+}
+.slime:before,.slime:after{
+  content:"";position:absolute;background:#ffffff60;border-radius:50%;
+}
+.slime:before{width:35px;height:13px;top:18px;left:25px;transform:rotate(-25deg)}
+.slime:after{width:15px;height:9px;bottom:20px;right:25px}
+.slime.visible{transform:scale(1);opacity:1}
+.slime.dragging{cursor:grabbing;transition:none}
+.stage.exploded .shell{pointer-events:none}
+.instruction{text-align:center;min-height:45px;color:#866e91;font-weight:bold;padding:12px 5px}
+.hint{text-align:center;color:#aa94ae;font-size:13px}
+#finish{margin-top:8px}
+@media(max-width:520px){
+  body{padding:13px}
+  .panel{padding:15px}
+  .levels{grid-template-columns:repeat(2,1fr)}
+  .stage{min-height:340px}
+  .toy-wrap{width:235px;height:235px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">🍬 CRUNCHY SQUISHY WORLD</div>
+  <button class="sound" id="soundBtn">🔊 音效：开</button>
+</header>
+
+<h1>脆皮流心解压乐园</h1>
+<p class="subtitle">Crack it · Squeeze it · Stretch it!</p>
+
+<section class="panel" id="home">
+  <p class="section-title">🎮 选择你的解压关卡</p>
+  <p style="color:#9b83a1;font-size:14px">完成一关，解锁下一种脆皮流心玩具！</p>
+  <div class="levels" id="levels"></div>
+  <div class="actions">
+    <button class="secondary" id="resetProgress">重置关卡进度</button>
+  </div>
+</section>
+
+<section class="panel hidden" id="game">
+  <div class="game-head">
+    <button class="secondary" id="back">← 返回关卡</button>
+    <strong id="levelName">第一关</strong>
+    <span id="pullCount">拉扯 0/5</span>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="stage" id="stage">
+    <div class="toy-wrap">
+      <div class="slime" id="slime"></div>
+      <div class="shell" id="shell">
+        <div class="shell-face" id="shellFace">🍫</div>
+        <svg class="crack-svg" viewBox="0 0 260 260">
+          <g fill="none" stroke="#6c3829" stroke-width="5"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M130 5 L117 52 L144 78 L112 111 L137 145 L105 187"/>
+            <path d="M117 52 L75 72 L57 115"/>
+            <path d="M144 78 L183 56 L201 101"/>
+            <path d="M137 145 L177 169 L196 211"/>
+            <path d="M112 111 L70 143 L52 183"/>
+            <path d="M130 5 L151 30"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="instruction" id="instruction">👆 按住脆皮玩具，听它咔嚓裂开！</div>
+  <p class="hint" id="hint">按住外壳约半秒，爆开后拖动里面的黏土。</p>
+  <div class="actions">
+    <button class="primary hidden" id="finish">完成本关 ✨</button>
+    <button class="secondary" id="replay">重新开始</button>
+  </div>
+</section>
+
+<section class="panel hidden" id="complete">
+  <div style="text-align:center;padding:20px 5px">
+    <div style="font-size:65px">🎉</div>
+    <h2>太棒啦！本关完成！</h2>
+    <p id="completeText">你成功压碎脆皮并拉扯黏土！</p>
+    <div class="actions">
+      <button class="primary" id="nextLevel">挑战下一关 →</button>
+      <button class="secondary" id="homeBtn">返回关卡</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+const data=[
+ {name:"巧克力流心",emoji:"🍫",shell:"#c77a43",dark:"#71391e",slime:"#ff83b9",slimeDark:"#d94e91"},
+ {name:"草莓果冻",emoji:"🍓",shell:"#ff9aaa",dark:"#c94e70",slime:"#ffb8dc",slimeDark:"#e65caa"},
+ {name:"彩虹糖果",emoji:"🍬",shell:"#a8a0ed",dark:"#6653a5",slime:"#80e5d0",slimeDark:"#39a99c"},
+ {name:"脆皮甜甜圈",emoji:"🍩",shell:"#d99b65",dark:"#99542f",slime:"#f7a6c9",slimeDark:"#d85b94"},
+ {name:"蓝莓奶油",emoji:"🫐",shell:"#8c83c8",dark:"#51427e",slime:"#b7a4ff",slimeDark:"#7960d2"},
+ {name:"神秘水晶黏土",emoji:"💎",shell:"#83cdd0",dark:"#388c9c",slime:"#a3f1e5",slimeDark:"#43bcae"}
+];
+
+let unlocked=Math.max(1,Number(localStorage.getItem("squishyUnlocked")||1));
+let current=0,cracked=false,pulls=0,pressTimer=null;
+let audioOn=true,audio=null,lastSound=0,dragging=false;
+let startX=0,startY=0,dragDistance=0;
+
+const $=id=>document.getElementById(id);
+const home=$("home"),game=$("game"),complete=$("complete");
+const shell=$("shell"),slime=$("slime"),stage=$("stage");
+
+function show(section){
+  [home,game,complete].forEach(s=>s.classList.add("hidden"));
+  section.classList.remove("hidden");
+}
+function renderLevels(){
+  $("levels").innerHTML=data.map((d,i)=>{
+    const locked=i+1>unlocked;
+    return `<button class="level ${locked?"locked":""}" data-level="${i}" ${locked?"disabled":""}>
+      <span class="emoji">${d.emoji}</span>
+      <strong>第 ${i+1} 关</strong>
+      <small>${locked?"🔒 未解锁":d.name}</small>
+    </button>`;
+  }).join("");
+  document.querySelectorAll(".level:not(.locked)").forEach(b=>{
+    b.addEventListener("click",()=>startLevel(Number(b.dataset.level)));
+  });
+}
+function startLevel(i){
+  current=i;cracked=false;pulls=0;dragging=false;
+  const d=data[i];
+  document.documentElement.style.setProperty("--shell",d.shell);
+  document.documentElement.style.setProperty("--dark",d.dark);
+  document.documentElement.style.setProperty("--slime",d.slime);
+  document.documentElement.style.setProperty("--slime-dark",d.slimeDark);
+  $("shellFace").textContent=d.emoji;
+  $("levelName").textContent=`第 ${i+1} 关 · ${d.name}`;
+  $("instruction").textContent="👆 按住脆皮玩具，听它咔嚓裂开！";
+  $("hint").textContent="按住外壳约半秒，爆开后拖动里面的黏土。";
+  $("pullCount").textContent="拉扯 0/5";
+  $("progressBar").style.width="0%";
+  $("finish").classList.add("hidden");
+  shell.className="shell";
+  slime.className="slime";
+  slime.style.transform="";
+  stage.classList.remove("exploded");
+  show(game);
+}
+function getAudio(){
+  if(!audioOn)return null;
+  if(!audio){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    audio=new AC();
+  }
+  if(audio.state==="suspended")audio.resume();
+  return audio;
+}
+function noiseBurst(duration,volume,frequency){
+  const ctx=getAudio();if(!ctx)return;
+  const length=Math.floor(ctx.sampleRate*duration);
+  const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+  const channel=buffer.getChannelData(0);
+  for(let i=0;i<length;i++){
+    const fade=1-i/length;
+    channel[i]=(Math.random()*2-1)*fade;
+  }
+  const source=ctx.createBufferSource();
+  const filter=ctx.createBiquadFilter();
+  const gain=ctx.createGain();
+  source.buffer=buffer;
+  filter.type="highpass";filter.frequency.value=frequency;
+  gain.gain.setValueAtTime(volume,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+  source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+  source.start();
+}
+function crackSound(){
+  if(!audioOn)return;
+  noiseBurst(.11,.75,700);
+  setTimeout(()=>noiseBurst(.08,.45,1100),90);
+  const ctx=getAudio();if(!ctx)return;
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type="triangle";osc.frequency.setValueAtTime(170,ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(55,ctx.currentTime+.15);
+  gain.gain.setValueAtTime(.25,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+.17);
+}
+function slimeSound(){
+  const now=Date.now();
+  if(now-lastSound<130||!audioOn)return;
+  lastSound=now;
+  noiseBurst(.18,.18,250);
+  const ctx=getAudio();if(!ctx)return;
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(180+Math.random()*70,ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(75,ctx.currentTime+.18);
+  gain.gain.setValueAtTime(.07,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+.21);
+}
+function burst(){
+  if(cracked)return;
+  cracked=true;
+  clearTimeout(pressTimer);
+  shell.classList.remove("cracking");
+  shell.classList.add("broken");
+  slime.classList.add("visible");
+  stage.classList.add("exploded");
+  crackSound();
+  $("instruction").textContent="💥 咔嚓！脆皮爆开啦！现在拉扯里面的黏土！";
+  $("hint").textContent="按住彩色黏土，向不同方向拖动，听黏糊糊的声音。";
+}
+shell.addEventListener("pointerdown",e=>{
+  if(cracked)return;
+  e.preventDefault();
+  getAudio();
+  shell.setPointerCapture(e.pointerId);
+  shell.classList.add("cracking");
+  $("instruction").textContent="咔嚓……裂纹越来越多了！";
+  pressTimer=setTimeout(burst,600);
+});
+function cancelPress(){
+  if(!cracked){
+    clearTimeout(pressTimer);
+    shell.classList.remove("cracking");
+    $("instruction").textContent="再按住一会儿，就能压碎脆皮！";
+  }
+}
+shell.addEventListener("pointerup",cancelPress);
+shell.addEventListener("pointercancel",cancelPress);
+
+slime.addEventListener("pointerdown",e=>{
+  if(!cracked)return;
+  e.preventDefault();getAudio();
+  dragging=true;dragDistance=0;
+  startX=e.clientX;startY=e.clientY;
+  slime.classList.add("dragging");
+  slime.setPointerCapture(e.pointerId);
+});
+slime.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  const dx=e.clientX-startX,dy=e.clientY-startY;
+  const distance=Math.hypot(dx,dy);
+  dragDistance+=distance;
+  startX=e.clientX;startY=e.clientY;
+  const x=Math.max(-95,Math.min(95,dx*.7));
+  const y=Math.max(-75,Math.min(75,dy*.7));
+  slime.style.transform=`translate(${x}px,${y}px) scale(${1+Math.min(distance/200,.35)})`;
+  slimeSound();
+  if(dragDistance>45){
+    pulls=Math.min(5,pulls+1);dragDistance=0;
+    $("pullCount").textContent=`拉扯 ${pulls}/5`;
+    $("progressBar").style.width=(pulls*20)+"%";
+  }
+});
+function stopDrag(){
+  if(!dragging)return;
+  dragging=false;
+  slime.classList.remove("dragging");
+  slime.style.transform="";
+  if(pulls>=5){
+    $("instruction").textContent="✨ 太棒啦！你完成了五次黏土拉扯！";
+    $("finish").classList.remove("hidden");
+  }else{
+    $("instruction").textContent=`继续拉扯黏土！还差 ${5-pulls} 次。`;
+  }
+}
+slime.addEventListener("pointerup",stopDrag);
+slime.addEventListener("pointercancel",stopDrag);
+
+$("finish").addEventListener("click",()=>{
+  if(current+1>=unlocked&&unlocked<data.length){
+    unlocked=current+2;
+    localStorage.setItem("squishyUnlocked",unlocked);
+  }
+  $("completeText").textContent=`你完成了「${data[current].name}」！下一关等你来挑战。`;
+  $("nextLevel").textContent=current===data.length-1?"再玩一次":"挑战下一关 →";
+  $("nextLevel").onclick=()=>{
+    if(current<data.length-1&&current+1<unlocked)startLevel(current+1);
+    else startLevel(0);
+  };
+  renderLevels();show(complete);
+});
+$("back").addEventListener("click",()=>{renderLevels();show(home)});
+$("homeBtn").addEventListener("click",()=>{renderLevels();show(home)});
+$("replay").addEventListener("click",()=>startLevel(current));
+$("resetProgress").addEventListener("click",()=>{
+  if(confirm("确定要重置所有关卡进度吗？")){
+    unlocked=1;localStorage.removeItem("squishyUnlocked");renderLevels();
+  }
+});
+$("soundBtn").addEventListener("click",()=>{
+  audioOn=!audioOn;
+  $("soundBtn").textContent=audioOn?"🔊 音效：开":"🔇 音效：关";
+  if(audioOn)getAudio();
+});
+renderLevels();
+</script>
+</body>
+</html>
