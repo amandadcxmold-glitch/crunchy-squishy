@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#050308"><title>AMANDA LEI ♥ WILLIAM · 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f7b5d2;--rose:#d875a4;--paper:#f9e1e6;--ink:#402630}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030205;color:#fff;font-family:Georgia,'Noto Serif SC',serif}
+body{min-height:100svh;min-height:100dvh;position:relative;isolation:isolate}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.vignette{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#170b18 0%,#08050b 56%,#020104 100%)}
+.glitter{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 8% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 76% 13%,#ffd5eb 99%,transparent),radial-gradient(2px 2px at 44% 33%,#fff 99%,transparent),radial-gradient(1px 1px at 89% 63%,#ffc5e1 99%,transparent),radial-gradient(1px 1px at 21% 75%,#fff 99%,transparent);background-size:220px 230px;opacity:.6;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.22;filter:brightness(1.8)}}
+.stage{position:relative;width:100%;height:100svh;height:100dvh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+.topline{font-size:clamp(21px,6vw,34px);font-family:'Great Vibes',cursive;color:#ffd6e8;text-shadow:0 0 10px #ff8dbb,0 0 28px #e86aa4;margin-top:clamp(96px,17vh,165px);letter-spacing:1px;animation:fadein 1.5s both}
+.year{position:relative;display:block;width:100%;text-align:center;white-space:nowrap;overflow:visible;font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:clamp(100px,23vw,178px);line-height:1.08;letter-spacing:.055em;padding-left:.055em;margin:8px 0 0;background:linear-gradient(110deg,#fff8dc 0%,#ffd88a 22%,#fff4c9 42%,#eab15c 60%,#fff9dc 76%,#f2c77e 100%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5px #ffcf75) drop-shadow(0 0 18px #d58b42);animation:shine 4s linear infinite,yearin 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes shine{to{background-position:240% center}}@keyframes yearin{from{opacity:0;transform:scale(.72);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:drop-shadow(0 0 5px #ffadd1) drop-shadow(0 0 18px #d55a98)}}
+.sheep{width:68px;height:54px;margin-top:0;filter:drop-shadow(0 0 9px #ffd1e4);animation:sheepbob 2.8s ease-in-out infinite;flex:none}.sheep svg{width:100%;height:100%;overflow:visible}@keyframes sheepbob{50%{transform:translateY(-5px) rotate(-3deg)}}\n.subtitle{font-size:10px;letter-spacing:.32em;color:#e9b5ce;text-align:center;margin-top:4px;text-shadow:0 0 12px #f4a4c8}
+.photo{position:absolute;top:calc(env(safe-area-inset-top) + 18px);width:clamp(72px,20vw,104px);padding:5px 5px 17px;background:linear-gradient(145deg,#fff8f8,#e8cbd6);box-shadow:0 5px 24px #ed9abd55;border:1px solid #fff8;z-index:2}
+.photo img{display:block;width:100%;height:clamp(82px,24vw,116px);object-fit:cover;object-position:center 35%;filter:saturate(.9)}
+.photo.left{left:14px;transform:rotate(-8deg);animation:floatL 5s ease-in-out infinite}
+.photo.right{right:14px;transform:rotate(8deg);animation:floatR 5.5s ease-in-out infinite}
+@keyframes floatL{50%{translate:0 -7px;rotate:-5deg}}@keyframes floatR{50%{translate:0 7px;rotate:5deg}}
+.photo small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:9px 'Great Vibes',cursive;color:#684553}
+.envelope-wrap{position:absolute;left:clamp(16px,5vw,34px);bottom:calc(env(safe-area-inset-bottom) + 36px);width:clamp(118px,34vw,160px);height:112px;z-index:4;cursor:pointer;animation:envfloat 3s ease-in-out infinite;filter:drop-shadow(0 0 15px #e97fb155)}
+@keyframes envfloat{50%{transform:translateY(-8px) rotate(-1deg)}}
+.envelope{position:absolute;inset:10px 0 0;background:linear-gradient(145deg,#6e2949,#2a1025);border:1px solid #d58bab;box-shadow:inset 0 0 18px #ffbdd022;overflow:hidden}
+.envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#a94c78 50%,#54213d 100%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.envelope:after{content:'♥';position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:23px;color:#ffd8e9;text-shadow:0 0 12px #ff9bc7}
+.env-label{position:absolute;top:-2px;left:0;right:0;text-align:center;color:#f7d5e4;font-size:10px;letter-spacing:.15em;text-shadow:0 0 8px #ff8ebc}
+.env-hint{position:absolute;bottom:-16px;left:0;right:0;text-align:center;color:#eebbd1;font-size:10px;letter-spacing:.14em;white-space:nowrap}
+.tap{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 56px);color:#dba5c0;font-size:11px;letter-spacing:.12em;text-align:right;opacity:.8}.music-btn{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:5;border:1px solid #e9a9c7;background:linear-gradient(135deg,#6d2949dd,#281020ee);color:#ffe1ee;border-radius:30px;padding:10px 14px;font:12px Georgia,serif;letter-spacing:.06em;box-shadow:0 0 18px #df7fa655;backdrop-filter:blur(8px);cursor:pointer}.music-btn:active{transform:scale(.96)}
+.spark{position:absolute;pointer-events:none;color:#ffd8ed;text-shadow:0 0 12px #ff9cc9;animation:spark 2s ease-in-out infinite}
+@keyframes spark{50%{opacity:.2;transform:scale(.5) rotate(40deg)}}
+.modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:#050207aa;backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.modal.open{opacity:1;visibility:visible}
+.paper{position:relative;width:min(100%,430px);max-height:min(82dvh,780px);overflow:auto;background:linear-gradient(145deg,#ffe9ec,#f4d1db 58%,#f8dce3);color:var(--ink);border:5px double #76505c;padding:24px 22px 26px;box-shadow:0 0 0 1px #ffe8ef,0 18px 70px #000b,0 0 45px #e58caf55;transform:translateY(22px) scale(.94);transition:transform .5s cubic-bezier(.2,.9,.25,1);scrollbar-width:thin}
+.modal.open .paper{transform:translateY(0) scale(1)}
+.paper:before{content:'';position:absolute;inset:7px;border:1px solid #b88b98;pointer-events:none}
+.close{position:sticky;top:0;float:right;border:0;background:transparent;color:#805362;font-size:22px;line-height:1;z-index:2;padding:0 2px;cursor:pointer}
+.date{text-align:center;font-size:9px;letter-spacing:.24em;color:#8e6974;margin:7px 0 14px}
+.paper h2{text-align:center;font:clamp(32px,9vw,42px) 'Great Vibes',cursive;font-weight:400;margin:0 0 18px;color:#432631}
+.to{font:19px Georgia,serif;border-bottom:1px solid #c9a5ae;padding:0 2px 8px;margin-bottom:16px}
+.letter{font:14px/1.9 'Noto Serif SC',serif;white-space:pre-line;color:#4a3039}
+.letter-en{font:13px/1.75 Georgia,serif;color:#644651;margin-top:17px;white-space:pre-line}
+.love{font:22px 'Great Vibes',cursive;text-align:center;color:#a44d75;margin:18px 0 8px}
+.sign{text-align:right;font:16px 'Noto Serif SC',serif;color:#573844;margin-top:14px}
+.paper-foot{text-align:center;color:#9e7783;font-size:12px;margin-top:17px}
+@media(max-height:740px){.topline{margin-top:clamp(88px,15vh,120px)}.year{font-size:clamp(100px,29vw,145px)}.envelope-wrap{bottom:calc(env(safe-area-inset-bottom) + 26px)}}
+@media(min-width:700px){.topline{margin-top:140px}.photo.left{left:calc(50% - 330px)}.photo.right{right:calc(50% - 330px)}.envelope-wrap{left:calc(50% - 320px);bottom:55px}.tap{right:calc(50% - 320px);bottom:80px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="vignette"></div><div class="glitter"></div><canvas id="sky"></canvas>
+<main class="stage">
+ <div class="photo left"><img src="../wish/william.jpg" alt="William with his little dog"><small>my favorite person ♡</small></div>
+ <div class="photo right"><img src="../wish/william.jpg" alt="William and his dog"><small>my forever love ♡</small></div>
+ <div class="topline">Happy New Year</div>
+ <div class="year">2027</div>
+ <div class="sheep" aria-label="A little sheep"><svg viewBox="0 0 100 76" role="img"><g stroke="#2b1720" stroke-width="5" stroke-linejoin="round"><path fill="#fff8f1" d="M23 48c-10-1-14-9-10-17 2-5 7-7 12-6 0-9 10-14 18-9 5-8 17-8 22 0 9-4 19 2 18 12 9 4 9 17 1 21-4 2-9 2-13 0H32c-3 1-6 1-9-1z"/><path fill="#fff0e7" d="M72 34c11-8 22-1 21 9-1 8-9 12-18 9l-8-5z"/><path fill="#fff" d="M30 53v13h9V54m24-1v13h9V51"/><path fill="none" d="M17 65h28m13 0h19"/></g><circle cx="82" cy="39" r="2.6" fill="#30202a"/><path d="M87 46q-4 4-8 0" fill="none" stroke="#30202a" stroke-width="2" stroke-linecap="round"/><path d="M76 26l4-10 5 12" fill="#f6b8c9" stroke="#2b1720" stroke-width="3" stroke-linejoin="round"/></svg></div>
+ <div class="subtitle">A YEAR OF LOVE · JOY · NEW BEGINNINGS</div>
+ <div class="spark" style="top:34%;left:22%;font-size:18px">✧</div><div class="spark" style="top:45%;right:17%;font-size:14px;animation-delay:.8s">✦</div><div class="spark" style="top:61%;left:47%;font-size:12px;animation-delay:1.2s">✧</div>
+ <div class="envelope-wrap" id="openLetter" role="button" tabindex="0" aria-label="Open Amanda's love letter">
+  <div class="env-label">A LETTER FOR YOU</div><div class="envelope"></div><div class="env-hint">轻轻点击，打开我的心意 ♡</div>
+ </div>
+ <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">♫ 轻轻开启音乐</button>\n <div class="tap">FROM AMANDA LEI<br>WITH ALL MY LOVE ♥</div>
+</main>
+<div class="modal" id="modal" aria-hidden="true"><article class="paper" role="dialog" aria-modal="true" aria-label="A letter to William">
+ <button class="close" id="close" aria-label="Close">×</button><div class="date">✧　01 JANUARY 2027　✧</div><h2>Happy New Year</h2>
+ <div class="to">To my dearest William,</div>
+ <div class="letter">亲爱的陈毅 BB：
+
+2026年，你真的辛苦了。
+
+我知道这一年你的工作有很多压力，有很多不容易，也有一些疲惫和只有你自己才懂的坚持。
+
+我想告诉你，不管这一年有多忙、多累，你都不是一个人在面对。希望你知道，永远有一个我，在你身边支持你、心疼你、爱着你。
+
+2027年，愿你所有的努力都有回报，所有的付出都有收获。愿工作越来越顺利，事业越来越好，遇到的困难都能迎刃而解。
+
+我希望新的一年，你不仅事业顺风顺水，也能少一点压力，多一点快乐，有更多时间好好休息，做自己喜欢的事情。
+
+我不只希望你在2027年变得更成功，我更希望你每天都开心、健康、平安。
+
+新的一年，我们继续一起努力，一起经历生活里的小美好，一起去看更多风景，一起创造属于我们的回忆。
+
+未来还有很多个新年，我都希望陪在你身边。
+
+我爱你，陈毅 BB。❤️</div>
+ <div class="letter-en">To My Dearest William,
+
+I know 2026 wasn't an easy year for you. Work brought you pressure, challenges, and moments when you had to be stronger than you felt.
+
+But I want you to know how proud I am of you. I see your hard work, your dedication, and everything you've been through.
+
+As we welcome 2027, I wish you a year filled with new opportunities, success, and happiness. May your career go smoothly, may every effort bring you closer to your dreams, and may every challenge turn into a new achievement.
+
+I hope you have less stress, more smiles, better days, and plenty of time to enjoy life.
+
+Most of all, I hope you always feel loved, supported, and appreciated.
+
+No matter what the future brings, I want us to keep growing together, making beautiful memories, and holding each other's hands through every season of life.
+
+Here's to a beautiful 2027, my love. I wish to be by your side for many more New Years to come.</div>
+ <div class="love">Forever yours, Amanda Lei ♥</div><div class="sign">Amanda Lei</div><div class="paper-foot">羊年快乐 · 2027 · WITH LOVE</div>
+</article></div>
+<script>
+(()=>{const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d',{alpha:true});let w=0,h=0,dpr=1,particles=[],last=0;
+function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize,{passive:true});resize();
+function burst(x=Math.random()*w,y=Math.random()*h*.7,power=1){const count=Math.round(44*power),hue=320+Math.random()*25;for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.12,s=(1.1+Math.random()*3.4)*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*38,max:93,hue,size:.65+Math.random()*1.6,tw:Math.random()})}}
+for(let i=0;i<4;i++)setTimeout(()=>burst(w*(.18+Math.random()*.64),h*(.18+Math.random()*.36),1.15),500+i*480);
+function frame(t){if(t-last>1000){last=t;if(Math.random()<.62)burst(Math.random()*w,h*(.15+Math.random()*.48),.8)}ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.986;p.life--;const alpha=Math.max(0,p.life/p.max);ctx.globalAlpha=alpha*(p.tw?.85:1);ctx.fillStyle='hsl('+p.hue+',88%,'+(70+Math.random()*20)+'%)';ctx.shadowBlur=8;ctx.shadowColor='#f58cbd';ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life%7===0){ctx.globalAlpha=alpha*.45;ctx.fillRect(p.x-3,p.y,6,.6)}}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+// Original gentle New Year melody, synthesized locally (no external audio file).
+const musicBtn=document.getElementById('musicBtn');let audio=null,musicTimer=null,musicOn=false,step=0;
+const melody=[659.25,783.99,880,783.99,659.25,587.33,659.25,523.25,587.33,659.25,783.99,659.25,587.33,523.25,493.88,523.25];
+function playNote(freq,when,duration,volume=.045,wave='sine'){const osc=audio.createOscillator(),gain=audio.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.035);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(audio.destination);osc.start(when);osc.stop(when+duration+.04)}
+function musicTick(){if(!audio||audio.state!=='running')return;const now=audio.currentTime;const n=melody[step%melody.length];playNote(n,now,.48,.035,'sine');if(step%4===0)playNote(n/2,now,.85,.018,'triangle');if(step%2===1)playNote(n*1.5,now+.04,.28,.009,'sine');step++}
+async function toggleMusic(){if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(!musicOn){await audio.resume();musicOn=true;musicTick();musicTimer=setInterval(musicTick,520);musicBtn.textContent='♫ 音乐播放中 · 点击暂停';musicBtn.setAttribute('aria-pressed','true')}else{musicOn=false;clearInterval(musicTimer);await audio.suspend();musicBtn.textContent='♫ 轻轻开启音乐';musicBtn.setAttribute('aria-pressed','false')}}
+musicBtn.addEventListener('click',()=>toggleMusic().catch(()=>{musicBtn.textContent='♫ 点击开启音乐'}));
+const modal=document.getElementById('modal'),open=document.getElementById('openLetter'),close=document.getElementById('close');
+function show(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');burst(w/2,h/2,1.5);setTimeout(()=>close.focus(),350)}
+function hide(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');open.focus()}
+open.addEventListener('click',show);open.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});close.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))hide()});
+})();
+</script></body></html>
